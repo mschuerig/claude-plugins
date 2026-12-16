@@ -1,7 +1,8 @@
-# NOTE: the BMad modules' generated references/ and scripts/ are intentionally
-# COMMITTED (not ignored). The BMad installer clones this repo but does not run
-# `npm install`/`prepare`, so a plain clone must already be complete. They are
-# still generated from canonical sources by `make build`; CI fails if they drift.
+# NOTE: the BMad forms' generated files are intentionally COMMITTED (not
+# ignored): references/ and scripts/ under bmad/ (v6 agents) and references/
+# under skills/ (v7 modules). Neither the BMad installer nor `npx skills add`
+# runs `npm install`/`prepare`, so a plain clone must already be complete. They
+# are still generated from canonical sources by `make build`; CI fails if they drift.
 
 # Node
 node_modules/
