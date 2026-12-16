@@ -1,0 +1,23 @@
+# Both tables in one file: this folder is the arc42-documentation-architect module and its one skill.
+
+[bmod]
+code = "arc42-documentation-architect"
+version = "2.0.0"
+update_source = "github:mschuerig/claude-plugins/skills/arc42-documentation-architect"
+required_skills = [{ skill = "bmad", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+changelog_url = "https://github.com/mschuerig/claude-plugins/releases"
+pre_install_message = ""
+post_install_message = '''
+Gernot (arc42 Documentation Architect) is ready. Ask for Gernot any time to initialize, update, review, or audit arc42 documentation for this project.
+'''
+
+# Empty on purpose: the record is in this file, so the module's one skill is this folder.
+[skill]
+
+# Compact Turn-1 help metadata read by bmad knowledge.py --digest.
+[skill.help]
+persona = "Gernot, arc42 Documentation Architect"
+phase = "anytime"
+when = "Initialize, update, review or audit arc42 architecture docs with Mermaid diagrams"
+not_when = "Architecture decisions or design documents (bmad-agent-architect)"
+writes = "arc42 documentation (docs/architecture/ unless the project has its own location)"

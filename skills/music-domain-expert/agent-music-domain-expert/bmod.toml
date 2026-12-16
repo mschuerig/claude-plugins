@@ -1,0 +1,22 @@
+# Both tables in one file: this folder is the music-domain-expert module and its one skill.
+
+[bmod]
+code = "music-domain-expert"
+version = "2.0.0"
+update_source = "github:mschuerig/claude-plugins/skills/music-domain-expert"
+required_skills = [{ skill = "bmad", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+changelog_url = "https://github.com/mschuerig/claude-plugins/releases"
+pre_install_message = ""
+post_install_message = '''
+Adam (Music Domain Expert) is ready. Invoke the agent any time to consult on music theory, tuning systems, instrument idiomatics, or notation, or to audit code for hidden musical assumptions.
+'''
+
+# Empty on purpose: the record is in this file, so the module's one skill is this folder.
+[skill]
+
+# Compact Turn-1 help metadata read by bmad knowledge.py --digest.
+[skill.help]
+persona = "Adam, Music Domain Expert"
+phase = "anytime"
+when = "Consult on music theory, tuning, instrument idiomatics or notation, or audit code for hidden musical assumptions"
+writes = "Concept maps in {output_folder}"

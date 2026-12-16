@@ -1,0 +1,37 @@
+[module]
+role = "arc42 architecture documentation with Mermaid UML diagrams, created and maintained by Gernot."
+not_for = "Making architecture decisions or writing design documents, ADRs and RFCs (bmad-agent-architect)."
+rules = [
+  "Route arc42 documentation work to agent-arc42-documentation-architect.",
+  "Updating, reviewing or auditing assumes arc42 docs exist; without them, initialize first.",
+]
+
+[[routes]]
+kind = "intent"
+when = "Talk about arc42 architecture documentation for this project"
+recommend = "agent-arc42-documentation-architect"
+why = "Gernot knows all 12 arc42 sections and how they depend on each other."
+
+[[routes]]
+kind = "intent"
+when = "Generate initial arc42 documentation for the project from the codebase and existing artifacts"
+recommend = "agent-arc42-documentation-architect"
+why = "Menu item IN builds the arc42 documentation set with Mermaid diagrams."
+
+[[routes]]
+kind = "intent"
+when = "Update a specific arc42 section against the current state"
+recommend = "agent-arc42-documentation-architect"
+why = "Menu item US brings one section up to date and keeps it consistent with the others."
+
+[[routes]]
+kind = "intent"
+when = "Compare existing arc42 docs with the current state and propose prioritized updates"
+recommend = "agent-arc42-documentation-architect"
+why = "Menu item RV writes a review report of prioritized updates."
+
+[[routes]]
+kind = "intent"
+when = "Audit the completeness and consistency of existing arc42 documentation"
+recommend = "agent-arc42-documentation-architect"
+why = "Menu item DS reports the status of every arc42 section."
