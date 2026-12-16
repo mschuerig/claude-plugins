@@ -6,11 +6,13 @@
 #   - shared BMad install-time scripts (identical across every module):
 #       bmad/_shared/scripts/
 #
-# Generated targets (git-ignored, assembled here) live inside each
-# bmad/<module>/agent-*/ directory. Run `make build` before installing a BMad
-# module from this repo via its localPath.
+# Generated targets (committed, assembled here):
+#   - BMad v6 agents: references/ and scripts/ inside each bmad/<module>/agent-*/
+#   - BMad v7 modules: references/ inside skills/arc42-documentation-architect/agent-*/
+# Run `make build` after changing a single source, and commit the result.
 
 ARC42_BMAD := bmad/arc42-documentation-architect/agent-arc42-documentation-architect
+ARC42_V7   := skills/arc42-documentation-architect/agent-arc42-documentation-architect
 MUSIC_BMAD := bmad/music-domain-expert/agent-music-domain-expert
 
 .PHONY: build clean
@@ -21,5 +23,5 @@ build:
 	node tools/build.mjs
 
 clean:
-	rm -rf "$(ARC42_BMAD)/references" "$(ARC42_BMAD)/scripts" "$(MUSIC_BMAD)/scripts"
+	rm -rf "$(ARC42_BMAD)/references" "$(ARC42_BMAD)/scripts" "$(MUSIC_BMAD)/scripts" "$(ARC42_V7)/references"
 	@echo ">> cleaned generated BMad artifacts"
