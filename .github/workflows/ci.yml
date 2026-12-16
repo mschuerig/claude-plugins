@@ -28,14 +28,27 @@ jobs:
 
       - name: Fail if committed artifacts are stale (drift check)
         run: |
-          git diff --exit-code -- bmad/ \
-            || { echo "::error::bmad/ generated files are stale — run 'make build' and commit."; exit 1; }
+          git diff --exit-code -- bmad/ skills/ \
+            || { echo "::error::bmad/ or skills/ generated files are stale — run 'make build' and commit."; exit 1; }
           echo "generated BMad artifacts in sync ✓"
 
       # Guard the two defects that previously broke BMad installation:
       # (1) module code resolvable from the ROOT marketplace; (2) generated files present.
       - name: Validate BMad marketplace resolution
         run: node tools/check-bmad-marketplace.mjs
+
+      # BMad v7 modules under skills/: validate them with BMad's own manifest
+      # validator, pinned to the BMad version the modules require.
+      - uses: astral-sh/setup-uv@v10
+
+      - name: Fetch the BMad v7 manifest validator
+        run: |
+          git -c advice.detachedHead=false clone --quiet --depth 1 --branch v7.2.1 --filter=blob:none --sparse \
+            https://github.com/bmad-code-org/BMAD-METHOD.git "$RUNNER_TEMP/bmad-method"
+          git -C "$RUNNER_TEMP/bmad-method" sparse-checkout set skills/core-tools/bmad/scripts
+
+      - name: Validate BMad v7 module manifests
+        run: uv run "$RUNNER_TEMP/bmad-method/skills/core-tools/bmad/scripts/validate_manifests.py" --project-root .
 
       - name: Validate SKILL.md frontmatter (name + description present)
         run: |
@@ -44,7 +57,7 @@ jobs:
             head -1 "$f" | grep -q '^---$' || { echo "MISSING frontmatter: $f"; status=1; continue; }
             awk 'NR>1 && /^---$/{exit} {print}' "$f" | grep -q '^description:' \
               || { echo "MISSING description: $f"; status=1; }
-          done < <(find plugins bmad -name SKILL.md)
+          done < <(find plugins bmad skills -name SKILL.md)
           [ $status -eq 0 ] && echo "all SKILL.md frontmatter valid ✓"
           exit $status
 
