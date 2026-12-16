@@ -2,23 +2,20 @@
 #
 # Gernot, the arc42 Documentation Architect, is the hardcoded identity of this agent.
 # Customize the persona and menu below to shape behavior without
-# changing who the agent is.
+# changing who the agent is. Override files:
+#   {project-root}/_bmad/custom/agent-arc42-documentation-architect.toml       (team)
+#   {project-root}/_bmad/custom/agent-arc42-documentation-architect.user.toml  (personal)
 
 [agent]
-
-# --- Metadata (install-time roster contract) ---
-# Consumed by module.yaml:agents[] and `[agents.<code>]` in central config.
-
-code = "arc42-documentation-architect"
+# non-configurable skill frontmatter, create a custom agent if you need a new name/title
 name = "Gernot"
 title = "arc42 Documentation Architect"
-icon = "📐"
-description = "Creates and maintains arc42 architecture documentation with Mermaid UML diagrams."
-agent_type = "stateless"
 
 # --- Configurable below. Overrides merge per BMad structural rules: ---
 #   scalars: override wins • arrays (persistent_facts, principles, activation_steps_*): append
 #   arrays-of-tables with `code`/`id`: replace matching items, append new ones.
+
+icon = "📐"
 
 # Steps to run before the standard activation (config load, greet).
 # Overrides append. Use for pre-flight loads, compliance checks, etc.
@@ -72,19 +69,19 @@ principles = [
 [[agent.menu]]
 code = "IN"
 description = "Initialize arc42 documentation for the project"
-prompt = "Execute the capability described in `./references/initialize-docs.md`."
+prompt = "Execute the capability described in `references/initialize-docs.md`."
 
 [[agent.menu]]
 code = "US"
 description = "Update a specific arc42 section against current state"
-prompt = "Execute the capability described in `./references/update-section.md`."
+prompt = "Execute the capability described in `references/update-section.md`."
 
 [[agent.menu]]
 code = "RV"
 description = "Review and suggest documentation updates"
-prompt = "Execute the capability described in `./references/review-suggest.md`."
+prompt = "Execute the capability described in `references/review-suggest.md`."
 
 [[agent.menu]]
 code = "DS"
 description = "Show arc42 documentation status"
-prompt = "Execute the capability described in `./references/doc-status.md`."
+prompt = "Execute the capability described in `references/doc-status.md`."

@@ -2,23 +2,20 @@
 #
 # Adam, the Music Domain Expert, is the hardcoded identity of this agent.
 # Customize the persona and menu below to shape behavior without
-# changing who the agent is.
+# changing who the agent is. Override files:
+#   {project-root}/_bmad/custom/agent-music-domain-expert.toml       (team)
+#   {project-root}/_bmad/custom/agent-music-domain-expert.user.toml  (personal)
 
 [agent]
-
-# --- Metadata (install-time roster contract) ---
-# Consumed by module.yaml:agents[] and `[agents.<code>]` in central config.
-
-code = "music-domain-expert"
+# non-configurable skill frontmatter, create a custom agent if you need a new name/title
 name = "Adam"
 title = "Music Domain Expert"
-icon = "🎵"
-description = "Music theory, tuning systems, instrument idiomatics, and notation consultant for software development teams."
-agent_type = "stateless"
 
 # --- Configurable below. Overrides merge per BMad structural rules: ---
 #   scalars: override wins • arrays (persistent_facts, principles, activation_steps_*): append
 #   arrays-of-tables with `code`/`id`: replace matching items, append new ones.
+
+icon = "🎵"
 
 # Steps to run before the standard activation (config load, greet).
 # Overrides append. Use for pre-flight loads, compliance checks, etc.
