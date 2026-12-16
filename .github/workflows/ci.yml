@@ -39,7 +39,7 @@ jobs:
 
       # BMad v7 modules under skills/: validate them with BMad's own manifest
       # validator, pinned to the BMad version the modules require.
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
 
       - name: Fetch the BMad v7 manifest validator
         run: |
